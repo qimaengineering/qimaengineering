@@ -1,17 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
-
-export const Route = createFileRoute("/team")({
-  head: () => ({
-    meta: [
-      { title: "Team — Qima Engineering" },
-      { name: "description", content: "Meet the architects, engineers and consultants behind Qima Engineering." },
-      { property: "og:title", content: "Team — Qima Engineering" },
-      { property: "og:description", content: "The people delivering our work." },
-    ],
-  }),
-  component: TeamPage,
-});
 
 const team = [
   { name: "Founder & Principal Architect", role: "Lead Architect · 12+ yrs in Qatar", bio: "Founder of Qima Engineering. Led delivery on landmark residential and commercial projects across the Gulf." },
@@ -26,7 +13,7 @@ function initials(name: string) {
   return name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 }
 
-function TeamPage() {
+export default function TeamPage() {
   return (
     <>
       <PageHero

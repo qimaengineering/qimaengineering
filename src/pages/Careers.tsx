@@ -1,18 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
 import { MapPin } from "lucide-react";
-
-export const Route = createFileRoute("/careers")({
-  head: () => ({
-    meta: [
-      { title: "Careers — Qima Engineering" },
-      { name: "description", content: "Open roles at Qima Engineering — join an architecture, engineering and consultancy studio based in Qatar." },
-      { property: "og:title", content: "Careers — Qima Engineering" },
-      { property: "og:description", content: "Architects, engineers and consultants — come build with us." },
-    ],
-  }),
-  component: CareersPage,
-});
 
 const roles = [
   { title: "Senior Architect", location: "Doha, Qatar", type: "Full-time", text: "Lead design teams on residential and commercial projects from concept to construction." },
@@ -23,7 +11,7 @@ const roles = [
   { title: "Internship — Architecture", location: "Doha, Qatar", type: "Internship · 3-6 months", text: "Work alongside senior architects on real projects across the studio." },
 ];
 
-function CareersPage() {
+export default function CareersPage() {
   return (
     <>
       <PageHero

@@ -1,22 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowRight, Building2, Compass, HardHat, Lightbulb, Ruler, ShieldCheck } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import project1 from "@/assets/project-1.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 import project4 from "@/assets/project-4.jpg";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Qima Engineering — Architecture & Consultancy in Qatar" },
-      { name: "description", content: "Architecture, engineering and consultancy by Qima Engineering. Decades of Gulf-region experience, delivered for residential, commercial and cultural projects." },
-      { property: "og:title", content: "Qima Engineering — Architecture & Consultancy" },
-      { property: "og:description", content: "Crafted spaces, precise engineering, sustainable thinking." },
-    ],
-  }),
-  component: Home,
-});
 
 const services = [
   { icon: Building2, title: "Architectural Design", text: "Concept to construction documents for residential, commercial and cultural buildings." },
@@ -34,7 +22,7 @@ const projects = [
   { img: project4, title: "Pearl Cultural Pavilion", tag: "Cultural · Pearl-Qatar" },
 ];
 
-function Home() {
+export default function Home() {
   return (
     <>
       {/* Hero */}
@@ -60,7 +48,7 @@ function Home() {
             landmark cultural projects.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/contact" hash="demo" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-elegant transition hover:opacity-90">
+            <Link to="/contact#demo" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-elegant transition hover:opacity-90">
               Request a Demo <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/projects" className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 px-6 py-3 text-sm font-semibold transition hover:bg-primary-foreground/10">
@@ -146,7 +134,7 @@ function Home() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">
-              <Link to="/contact" hash="demo" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90">
+              <Link to="/contact#demo" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90">
                 Request a Demo <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/contact" className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 px-6 py-3 text-sm font-semibold transition hover:bg-primary-foreground/10">

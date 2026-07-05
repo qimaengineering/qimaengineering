@@ -1,19 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import aboutImg from "@/assets/about.jpg";
 import { Award, Globe2, Leaf, Users } from "lucide-react";
-
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Qima Engineering" },
-      { name: "description", content: "Qima Engineering is an architecture, engineering and consultancy practice founded on years of Gulf-region delivery." },
-      { property: "og:title", content: "About Qima Engineering" },
-      { property: "og:description", content: "Our story, values and approach." },
-    ],
-  }),
-  component: AboutPage,
-});
 
 const values = [
   { icon: Award, title: "Craft", text: "Detail-obsessed architecture and engineering, drawn and delivered with care." },
@@ -22,7 +9,7 @@ const values = [
   { icon: Globe2, title: "Context", text: "Designs that respect local culture, climate and material traditions." },
 ];
 
-function AboutPage() {
+export default function AboutPage() {
   return (
     <>
       <PageHero

@@ -1,21 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import project1 from "@/assets/project-1.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 import project4 from "@/assets/project-4.jpg";
-
-export const Route = createFileRoute("/projects")({
-  head: () => ({
-    meta: [
-      { title: "Projects — Qima Engineering" },
-      { name: "description", content: "Selected projects by Qima Engineering across residential, commercial and cultural sectors." },
-      { property: "og:title", content: "Projects — Qima Engineering" },
-      { property: "og:description", content: "A portfolio of crafted buildings across Qatar and the Gulf." },
-    ],
-  }),
-  component: ProjectsPage,
-});
 
 const projects = [
   { img: project1, title: "Marble Hall Lobby", tag: "Commercial · Doha", year: "2024", text: "Grand lobby renovation for a Class-A office tower, combining local marble craft with modern detail." },
@@ -24,7 +11,7 @@ const projects = [
   { img: project4, title: "Pearl Cultural Pavilion", tag: "Cultural · Pearl-Qatar", year: "2022", text: "Waterfront pavilion designed for exhibitions and public gatherings." },
 ];
 
-function ProjectsPage() {
+export default function ProjectsPage() {
   return (
     <>
       <PageHero

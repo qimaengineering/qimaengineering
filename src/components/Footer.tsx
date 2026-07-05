@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 export function Footer() {
@@ -35,7 +35,7 @@ export function Footer() {
             <li><Link to="/services" className="hover:text-accent-soft">Services</Link></li>
             <li><Link to="/projects" className="hover:text-accent-soft">Projects</Link></li>
             <li><Link to="/process" className="hover:text-accent-soft">Process</Link></li>
-            <li><Link to="/contact" hash="demo" className="hover:text-accent-soft">Request a Demo</Link></li>
+            <li><Link to="/contact#demo" className="hover:text-accent-soft">Request a Demo</Link></li>
           </ul>
         </div>
       </div>

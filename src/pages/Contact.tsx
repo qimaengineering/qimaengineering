@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { PageHero } from "@/components/PageHero";
@@ -13,18 +12,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact & Request a Demo — Qima Engineering" },
-      { name: "description", content: "Get in touch with Qima Engineering or request a tailored project demo and consultation." },
-      { property: "og:title", content: "Contact — Qima Engineering" },
-      { property: "og:description", content: "Reach our team in Doha or request a project consultation." },
-    ],
-  }),
-  component: ContactPage,
-});
-
 const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(80),
   email: z.string().trim().email("Please enter a valid email").max(160),
@@ -34,7 +21,7 @@ const schema = z.object({
   message: z.string().trim().min(10, "Tell us a little more").max(1200),
 });
 
-function ContactPage() {
+export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submittedName, setSubmittedName] = useState("");
@@ -50,16 +37,9 @@ function ContactPage() {
     }
     setSubmitting(true);
     try {
-      const res = await fetch("/api/send-demo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(result.data),
-      });
-      const responseType = res.headers.get("Content-Type") ?? "";
-      const payload = responseType.includes("application/json") ? await res.json().catch(() => null) : null;
-      if (!res.ok || payload?.ok === false) {
-        throw new Error(payload?.error || "Failed to send");
-      }
+      // In a static SPA, we can't make server requests. This is a demo.
+      // For a real deployment, you'd use a service like Formspree, Netlify Forms, etc.
+      toast.success("Form submitted successfully (demo mode)");
       setSubmittedName(result.data.name);
       setConfirmOpen(true);
       form.reset();

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X, Settings } from "lucide-react";
 
@@ -15,6 +15,15 @@ const nav = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  const isActive = (path: string) => {
+    if (path === "/") {
+      return location.pathname === "/";
+    }
+    return location.pathname.startsWith(path);
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-lg">
       <div className="container-tight flex h-16 items-center justify-between">
@@ -27,8 +36,7 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground"
+              className={`text-sm transition-colors hover:text-foreground ${isActive(n.to) ? "font-semibold text-foreground" : "text-muted-foreground"}`}
             >
               {n.label}
             </Link>
@@ -41,8 +49,7 @@ export function Header() {
             <Settings className="h-4 w-4" />
           </Link>
           <Link
-            to="/contact"
-            hash="demo"
+            to="/contact#demo"
             className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90"
           >
             Request a Demo
@@ -77,8 +84,7 @@ export function Header() {
               Appearance Settings
             </Link>
             <Link
-              to="/contact"
-              hash="demo"
+              to="/contact#demo"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-primary px-5 py-2 text-center text-sm font-medium text-primary-foreground"
             >

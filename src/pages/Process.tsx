@@ -1,17 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
-
-export const Route = createFileRoute("/process")({
-  head: () => ({
-    meta: [
-      { title: "Our Process — Qima Engineering" },
-      { name: "description", content: "A clear, structured six-stage process from discovery through delivery." },
-      { property: "og:title", content: "Our Process — Qima Engineering" },
-      { property: "og:description", content: "How we work, from first conversation to keys in hand." },
-    ],
-  }),
-  component: ProcessPage,
-});
 
 const steps = [
   { n: "01", title: "Discovery", text: "Understand your brief, site, budget and aspirations through a structured kick-off." },
@@ -22,7 +9,7 @@ const steps = [
   { n: "06", title: "Construction & Handover", text: "On-site supervision, snagging, commissioning and a clean handover." },
 ];
 
-function ProcessPage() {
+export default function ProcessPage() {
   return (
     <>
       <PageHero

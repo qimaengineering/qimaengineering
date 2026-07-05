@@ -1,18 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
 import { Building2, Compass, HardHat, Home, Lightbulb, Map, Ruler, ShieldCheck, Sparkles, Box, Leaf, Landmark, PenTool, Layers, FileCheck2, TreePine, Camera, Wrench, Factory } from "lucide-react";
-
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — Qima Engineering" },
-      { name: "description", content: "Architecture, BIM, structural & MEP engineering, master planning, interiors, sustainability, project management and consultancy services." },
-      { property: "og:title", content: "Services — Qima Engineering" },
-      { property: "og:description", content: "An integrated studio offering architecture, engineering, BIM and consultancy." },
-    ],
-  }),
-  component: ServicesPage,
-});
 
 const services = [
   { icon: Building2, title: "Architectural Design", text: "Concept design, schematic design, design development and construction documentation for buildings of every scale." },
@@ -36,7 +24,7 @@ const services = [
   { icon: Map, title: "GIS & Site Analysis", text: "Geospatial analysis, solar studies, wind and shadow analysis to inform smarter design decisions." },
 ];
 
-function ServicesPage() {
+export default function ServicesPage() {
   return (
     <>
       <PageHero
@@ -63,7 +51,7 @@ function ServicesPage() {
             Book a complimentary 30-minute consultation. We'll review your goals, site and timeline
             and recommend the right scope of services.
           </p>
-          <Link to="/contact" hash="demo" className="mt-6 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90">
+          <Link to="/contact#demo" className="mt-6 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90">
             Request a Demo
           </Link>
         </div>

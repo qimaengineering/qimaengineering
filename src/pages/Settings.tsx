@@ -1,18 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useSettings, type Palette, type Typography, type Layout, type Mode } from "@/lib/settings";
 import { PageHero } from "@/components/PageHero";
 import { Check, Moon, Sun, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-export const Route = createFileRoute("/settings")({
-  head: () => ({
-    meta: [
-      { title: "Appearance Settings — Qima Engineering" },
-      { name: "description", content: "Customize the color palette, typography, layout width, and theme of the Qima Engineering website." },
-    ],
-  }),
-  component: SettingsPage,
-});
 
 const palettes: { id: Palette; label: string; swatches: string[] }[] = [
   { id: "ocean", label: "Ocean Deep", swatches: ["#0c2340", "#1a4a6e", "#2d8a9e", "#5cbdb9"] },
@@ -34,7 +23,7 @@ const layouts: { id: Layout; label: string; description: string }[] = [
   { id: "wide", label: "Wide", description: "Expansive layout (1344px max) — more breathing room." },
 ];
 
-function SettingsPage() {
+export default function SettingsPage() {
   const { settings, update, reset } = useSettings();
 
   return (
