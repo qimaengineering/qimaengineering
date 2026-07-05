@@ -36,7 +36,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary via-primary/80 to-transparent" />
         <div className="container-tight py-24 md:py-36">
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-accent-soft">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-primary-foreground/80">
             Architecture · Engineering · Consultancy
           </p>
           <h1 className="mt-5 max-w-4xl text-balance text-4xl font-bold leading-[1.05] md:text-7xl">
@@ -58,7 +58,7 @@ export default function Home() {
 
           <dl className="mt-16 grid max-w-3xl grid-cols-2 gap-8 border-t border-primary-foreground/15 pt-10 md:grid-cols-4">
             {[
-              ["15+", "Years in Qatar"],
+              ["10+", "Years in India & Qatar"],
               ["120+", "Projects delivered"],
               ["40+", "Engineers & architects"],
               ["98%", "On-time delivery"],
