@@ -21,7 +21,10 @@ const schema = z.object({
   message: z.string().trim().min(10, "Tell us a little more").max(1200),
 });
 
-export default function ContactPage() {
+// Endpoint for the PHP mailer hosted alongside this site on Hostinger
+const CONTACT_ENDPOINT = "https://qimaengineering.com/contact.php";
+
+export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submittedName, setSubmittedName] = useState("");
@@ -35,11 +38,38 @@ export default function ContactPage() {
       toast.error(result.error.issues[0]?.message ?? "Please check your inputs");
       return;
     }
+
     setSubmitting(true);
     try {
-      // In a static SPA, we can't make server requests. This is a demo.
-      // For a real deployment, you'd use a service like Formspree, Netlify Forms, etc.
-      toast.success("Form submitted successfully (demo mode)");
+      // Combine the extra fields into the message body since contact.php
+      // only expects name / email / message.
+      const combinedMessage = [
+        result.data.company ? `Company: ${result.data.company}` : null,
+        result.data.phone ? `Phone: ${result.data.phone}` : null,
+        result.data.projectType ? `Project type: ${result.data.projectType}` : null,
+        "",
+        result.data.message,
+      ]
+        .filter((line) => line !== null)
+        .join("\n");
+
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: result.data.name,
+          email: result.data.email,
+          message: combinedMessage,
+        }),
+      });
+
+      const json = await res.json();
+
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || "Could not send your request. Please try again.");
+      }
+
+      toast.success("Message sent successfully");
       setSubmittedName(result.data.name);
       setConfirmOpen(true);
       form.reset();
@@ -62,28 +92,28 @@ export default function ContactPage() {
         <aside className="space-y-8">
           <div>
             <h2 className="text-2xl font-bold">Get in touch</h2>
-            <p className="mt-3 text-muted-foreground">Reach out by phone, email, or visit our Doha studio.</p>
+            <p className="mt-3 text-muted-foreground">Reach out by phone and email.</p>
           </div>
           <ul className="space-y-5 text-sm">
             <li className="flex gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-accent text-accent-foreground"><MapPin className="h-5 w-5" /></span>
               <div>
-                <p className="font-semibold">Studio</p>
-                <p className="text-muted-foreground">West Bay, Doha, Qatar</p>
+                <p className="font-semibold">Noida</p>
+                <p className="text-muted-foreground">Sector 125, Noida, Uttar Pradesh, India</p>
               </div>
             </li>
             <li className="flex gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-accent text-accent-foreground"><Mail className="h-5 w-5" /></span>
               <div>
                 <p className="font-semibold">Email</p>
-                <a href="mailto:hello@qimaengineering.com" className="text-muted-foreground hover:text-accent">hello@qimaengineering.com</a>
+                <a href="mailto:info@qimaengineering.com" className="text-muted-foreground hover:text-accent">info@qimaengineering.com</a>
               </div>
             </li>
             <li className="flex gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-accent text-accent-foreground"><Phone className="h-5 w-5" /></span>
               <div>
                 <p className="font-semibold">Phone</p>
-                <p className="text-muted-foreground">+974 0000 0000</p>
+                <p className="text-muted-foreground">+919690265562</p>
               </div>
             </li>
           </ul>
@@ -141,7 +171,7 @@ export default function ContactPage() {
             <DialogTitle className="text-center text-2xl">Request received</DialogTitle>
             <DialogDescription className="text-center">
               {submittedName ? `Thanks, ${submittedName}!` : "Thank you!"} Your request has been sent to our team at{" "}
-              <span className="font-medium text-foreground">qimaengineering@gmail.com</span>. We'll be in touch within one business day.
+              <span className="font-medium text-foreground">info@qimaengineering.com</span>. We'll be in touch within one business day.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="sm:justify-center">
