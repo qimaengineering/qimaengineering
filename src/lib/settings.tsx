@@ -39,27 +39,31 @@ function applyToDocument(s: Settings) {
 }
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = useState<Settings>(DEFAULTS);
-
-  // Hydrate from localStorage on mount (client-only to avoid SSR mismatch)
-  useEffect(() => {
+  // Load from localStorage synchronously to avoid flash of defaults
+  const getInitialSettings = (): Settings => {
+    if (typeof window === "undefined") return DEFAULTS;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = { ...DEFAULTS, ...JSON.parse(raw) } as Settings;
-        setSettings(parsed);
-        applyToDocument(parsed);
-        return;
+        const parsed = JSON.parse(raw);
+        const merged = { ...DEFAULTS, ...parsed } as Settings;
+        applyToDocument(merged);
+        return merged;
       }
     } catch {}
     applyToDocument(DEFAULTS);
-  }, []);
+    return DEFAULTS;
+  };
+
+  const [settings, setSettings] = useState<Settings>(getInitialSettings);
 
   useEffect(() => {
     applyToDocument(settings);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-    } catch {}
+    } catch (e) {
+      console.error("Failed to save settings to localStorage:", e);
+    }
   }, [settings]);
 
   const update: Ctx["update"] = (key, value) =>
