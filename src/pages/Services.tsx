@@ -17,7 +17,7 @@ const services = [
   { icon: PenTool, title: "3D Visualization & Renders", text: "Photo-real stills, animated walkthroughs and VR experiences using Lumion, V-Ray and Unreal Engine." },
   { icon: Leaf, title: "Sustainability & GSAS / LEED", text: "GSAS, LEED and Estidama consulting, energy modeling and passive design strategy." },
   { icon: HardHat, title: "Project & Construction Management", text: "Tendering, contractor coordination, cost control and site supervision through to handover." },
-  { icon: FileCheck2, title: "Code Review & Authority Approvals", text: "Qatar Civil Defence, MME, Ashghal and Kahramaa submissions, NOCs and full approval management." },
+  { icon: FileCheck2, title: "Code Review & Authority Approvals", text: "Local authority submissions, NOCs and full approval management for building permits and compliance." },
   { icon: Wrench, title: "Quantity Surveying & BOQ", text: "Take-offs, BOQs, cost estimation, value engineering and tender documentation." },
   { icon: Camera, title: "Site Surveys & As-Built Drawings", text: "Topographic surveys, laser scanning and accurate as-built documentation of existing facilities." },
   { icon: ShieldCheck, title: "Consultancy & Feasibility", text: "Feasibility studies, due diligence, highest-and-best-use analysis and project advisory." },

@@ -15,14 +15,14 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="A studio built on craft, climate and context."
-        description="Founded by a Qatar-based architect with over a decade of regional experience, Qima Engineering is now a full-service practice delivering architecture, engineering and consultancy."
+        description="Founded by an experienced architect with over a decade of industry experience, Qima Engineering is now a full-service practice delivering architecture, engineering and consultancy."
       />
       <section className="container-tight grid gap-12 py-20 md:grid-cols-2 md:py-28">
         <img src={aboutImg} alt="Architect working on plans" loading="lazy" width={1280} height={960} className="rounded-2xl object-cover shadow-card" />
         <div>
           <h2 className="text-3xl font-bold md:text-4xl">Our story</h2>
           <p className="mt-4 text-muted-foreground">
-            After more than a decade designing and delivering landmark projects across Qatar — from
+            After more than a decade designing and delivering landmark projects across India and Qatar and beyond — from
             residential villas to commercial towers and cultural venues — our founder established
             Qima Engineering to offer an integrated, owner-led service.
           </p>
@@ -32,8 +32,8 @@ export default function AboutPage() {
             handover.
           </p>
           <p className="mt-4 text-muted-foreground">
-            Today we work with private clients, developers and institutions across the Gulf and
-            beyond — building spaces that feel inevitable, perform beautifully, and age with grace.
+            Today we work with private clients, developers and institutions across India and Qatar
+            and beyond — building spaces that feel inevitable, perform beautifully, and age with grace.
           </p>
         </div>
       </section>

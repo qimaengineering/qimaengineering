@@ -12,12 +12,12 @@ export function Footer() {
           </div>
           <p className="mt-4 max-w-sm text-sm text-primary-foreground/70">
             Architecture, engineering and consultancy services delivering crafted,
-            sustainable spaces — built on decades of Gulf-region expertise.
+            sustainable spaces — built on decades of industry expertise.
           </p>
           <div className="mt-6 space-y-2 text-sm text-primary-foreground/80">
-            <p className="flex items-center gap-2"><MapPin className="h-4 w-4" /><span>Doha, Qatar · Global Projects</span></p>
-            <p className="flex items-center gap-2"><Mail className="h-4 w-4" /><span>hello@qimaengineering.com</span></p>
-            <p className="flex items-center gap-2"><Phone className="h-4 w-4" /><span>+974 0000 0000</span></p>
+            <p className="flex items-center gap-2"><MapPin className="h-4 w-4" /><span>Noida, India</span></p>
+            <p className="flex items-center gap-2"><Mail className="h-4 w-4" /><span>info@qimaengineering.com</span></p>
+            <p className="flex items-center gap-2"><Phone className="h-4 w-4" /><span>+91 9690265562</span></p>
           </div>
         </div>
         <div>

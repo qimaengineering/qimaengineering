@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/PageHero";
 
 const team = [
-  { name: "Founder & Principal Architect", role: "Lead Architect · 12+ yrs in Qatar", bio: "Founder of Qima Engineering. Led delivery on landmark residential and commercial projects across the Gulf." },
+  { name: "Founder & Principal Architect", role: "Lead Architect · 12+ yrs in Industry", bio: "Founder of Qima Engineering. Led delivery on landmark residential and commercial projects across India and Qatar." },
   { name: "Head of Engineering", role: "Structural Engineer · PE", bio: "Specialises in reinforced concrete and steel structures for towers and large-span buildings." },
   { name: "MEP Director", role: "Mechanical & Electrical", bio: "Designs efficient, climate-tuned MEP systems for hot-arid environments." },
   { name: "Design Director", role: "Interiors & FF&E", bio: "Leads interiors with a focus on craft, materiality and atmosphere." },

@@ -3,12 +3,12 @@ import { PageHero } from "@/components/PageHero";
 import { MapPin } from "lucide-react";
 
 const roles = [
-  { title: "Senior Architect", location: "Doha, Qatar", type: "Full-time", text: "Lead design teams on residential and commercial projects from concept to construction." },
-  { title: "Structural Engineer", location: "Doha, Qatar", type: "Full-time", text: "Design reinforced concrete and steel structures, coordinate with architects and MEP." },
-  { title: "MEP Engineer", location: "Doha, Qatar", type: "Full-time", text: "Engineer mechanical, electrical and plumbing systems for medium- and large-scale buildings." },
-  { title: "BIM Coordinator", location: "Doha, Qatar", type: "Full-time", text: "Manage Revit models, run clash detection and own model standards across disciplines." },
-  { title: "Interior Designer", location: "Doha, Qatar", type: "Full-time", text: "Develop interior concepts, material palettes and FF&E for residential and commercial work." },
-  { title: "Internship — Architecture", location: "Doha, Qatar", type: "Internship · 3-6 months", text: "Work alongside senior architects on real projects across the studio." },
+  { title: "Senior Architect", location: "Noida, India", type: "Full-time", text: "Lead design teams on residential and commercial projects from concept to construction." },
+  { title: "Structural Engineer", location: "Noida, India", type: "Full-time", text: "Design reinforced concrete and steel structures, coordinate with architects and MEP." },
+  { title: "MEP Engineer", location: "Noida, India", type: "Full-time", text: "Engineer mechanical, electrical and plumbing systems for medium- and large-scale buildings." },
+  { title: "BIM Coordinator", location: "Noida, India", type: "Full-time", text: "Manage Revit models, run clash detection and own model standards across disciplines." },
+  { title: "Interior Designer", location: "Noida, India", type: "Full-time", text: "Develop interior concepts, material palettes and FF&E for residential and commercial work." },
+  { title: "Internship — Architecture", location: "Noida, India", type: "Internship · 3-6 months", text: "Work alongside senior architects on real projects across the company." },
 ];
 
 export default function CareersPage() {

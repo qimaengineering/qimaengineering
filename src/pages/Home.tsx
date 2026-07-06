@@ -16,10 +16,10 @@ const services = [
 ];
 
 const projects = [
-  { img: project1, title: "Marble Hall Lobby", tag: "Commercial · Doha" },
-  { img: project2, title: "Desert Edge Villa", tag: "Residential · Al Khor" },
-  { img: project3, title: "Azure Office Tower", tag: "Commercial · Lusail" },
-  { img: project4, title: "Pearl Cultural Pavilion", tag: "Cultural · Pearl-Qatar" },
+  { img: project1, title: "Marble Hall Lobby", tag: "Commercial · Noida" },
+  { img: project2, title: "Desert Edge Villa", tag: "Residential · Noida" },
+  { img: project3, title: "Azure Office Tower", tag: "Commercial · Noida" },
+  { img: project4, title: "Pearl Cultural Pavilion", tag: "Cultural · Noida" },
 ];
 
 export default function Home() {
@@ -40,7 +40,7 @@ export default function Home() {
             Architecture · Engineering · Consultancy
           </p>
           <h1 className="mt-5 max-w-4xl text-balance text-4xl font-bold leading-[1.05] md:text-7xl">
-            Designing the next generation of spaces in Qatar and beyond.
+            Designing the next generation of spaces in India and beyond.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-primary-foreground/80">
             Qima Engineering is an integrated architecture and engineering practice
@@ -58,7 +58,7 @@ export default function Home() {
 
           <dl className="mt-16 grid max-w-3xl grid-cols-2 gap-8 border-t border-primary-foreground/15 pt-10 md:grid-cols-4">
             {[
-              ["10+", "Years in India & Qatar"],
+              ["10+", "Years in Industry"],
               ["120+", "Projects delivered"],
               ["40+", "Engineers & architects"],
               ["98%", "On-time delivery"],

@@ -5,10 +5,10 @@ import project3 from "@/assets/project-3.jpg";
 import project4 from "@/assets/project-4.jpg";
 
 const projects = [
-  { img: project1, title: "Marble Hall Lobby", tag: "Commercial · Doha", year: "2024", text: "Grand lobby renovation for a Class-A office tower, combining local marble craft with modern detail." },
-  { img: project2, title: "Desert Edge Villa", tag: "Residential · Al Khor", year: "2023", text: "A private family residence set into the dunes, organized around a courtyard pool and majlis." },
-  { img: project3, title: "Azure Office Tower", tag: "Commercial · Lusail", year: "2023", text: "22-storey HQ tower with a unitised facade tuned to the Gulf solar path." },
-  { img: project4, title: "Pearl Cultural Pavilion", tag: "Cultural · Pearl-Qatar", year: "2022", text: "Waterfront pavilion designed for exhibitions and public gatherings." },
+  { img: project1, title: "Marble Hall Lobby", tag: "Commercial · Noida", year: "2024", text: "Grand lobby renovation for a Class-A office tower, combining local marble craft with modern detail." },
+  { img: project2, title: "Desert Edge Villa", tag: "Residential · Noida", year: "2023", text: "A private family residence set into the landscape, organized around a courtyard pool and living areas." },
+  { img: project3, title: "Azure Office Tower", tag: "Commercial · Noida", year: "2023", text: "22-storey HQ tower with a unitised facade tuned for optimal solar performance." },
+  { img: project4, title: "Pearl Cultural Pavilion", tag: "Cultural · Noida", year: "2022", text: "Waterfront pavilion designed for exhibitions and public gatherings." },
 ];
 
 export default function ProjectsPage() {
@@ -16,7 +16,7 @@ export default function ProjectsPage() {
     <>
       <PageHero
         eyebrow="Selected projects"
-        title="Built work across the Gulf."
+        title="Built work across India and Qatar."
         description="A sample of recent projects spanning residential, commercial, hospitality and cultural sectors."
       />
       <section className="container-tight py-20 md:py-28">

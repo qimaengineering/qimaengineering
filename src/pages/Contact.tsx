@@ -99,7 +99,7 @@ export default function Contact() {
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-accent text-accent-foreground"><MapPin className="h-5 w-5" /></span>
               <div>
                 <p className="font-semibold">Noida</p>
-                <p className="text-muted-foreground">Sector 125, Noida, Uttar Pradesh, India</p>
+                <p className="text-muted-foreground">Sector-143, Advant Navis Business Park, Uttar Pradesh, PIN- 201304, India</p>
               </div>
             </li>
             <li className="flex gap-3">
