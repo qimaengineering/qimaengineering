@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X, Settings } from "lucide-react";
+import Logo from "../assets/Logo.png";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -28,7 +29,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-lg">
       <div className="container-tight flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-md bg-gradient-accent text-accent-foreground">Q</span>
+          <img src={Logo} alt="QimaEngineering Logo" className="h-10 w-auto" />
           <span>Qima<span className="text-accent">Engineering</span></span>
         </Link>
         <nav className="hidden items-center gap-7 lg:flex">
@@ -41,13 +42,13 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <Link
+          {/* <Link
             to="/settings"
             aria-label="Appearance settings"
             className="rounded-full p-2 text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
             <Settings className="h-4 w-4" />
-          </Link>
+          </Link> */}
           <Link
             to="/contact#demo"
             className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90"
@@ -76,13 +77,13 @@ export function Header() {
                 {n.label}
               </Link>
             ))}
-            <Link
+            {/* <Link
               to="/settings"
               onClick={() => setOpen(false)}
               className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               Appearance Settings
-            </Link>
+            </Link> */}
             <Link
               to="/contact#demo"
               onClick={() => setOpen(false)}

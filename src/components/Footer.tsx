@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
+import Logo from "../assets/Logo.png";
 
 export function Footer() {
   return (
@@ -7,7 +8,7 @@ export function Footer() {
       <div className="container-tight grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2 font-display text-lg font-bold">
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-gradient-accent">Q</span>
+            <img src={Logo} alt="QimaEngineering Logo" className="h-10 w-auto" />
             <span>Qima Engineering</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-primary-foreground/70">
@@ -17,6 +18,7 @@ export function Footer() {
           <div className="mt-6 space-y-2 text-sm text-primary-foreground/80">
             <p className="flex items-center gap-2"><MapPin className="h-4 w-4" /><span>Noida, India</span></p>
             <p className="flex items-center gap-2"><Mail className="h-4 w-4" /><span>info@qimaengineering.com</span></p>
+            <p className="flex items-center gap-2"><Mail className="h-4 w-4" /><span>contact@qimaengineering.com</span></p>
             <p className="flex items-center gap-2"><Phone className="h-4 w-4" /><span>+91 9690265562</span></p>
           </div>
         </div>

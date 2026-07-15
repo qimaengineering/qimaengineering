@@ -107,6 +107,8 @@ export default function Contact() {
               <div>
                 <p className="font-semibold">Email</p>
                 <a href="mailto:info@qimaengineering.com" className="text-muted-foreground hover:text-accent">info@qimaengineering.com</a>
+                <br />
+                <a href="mailto:contact@qimaengineering.com" className="text-muted-foreground hover:text-accent">contact@qimaengineering.com</a>
               </div>
             </li>
             <li className="flex gap-3">
@@ -171,7 +173,7 @@ export default function Contact() {
             <DialogTitle className="text-center text-2xl">Request received</DialogTitle>
             <DialogDescription className="text-center">
               {submittedName ? `Thanks, ${submittedName}!` : "Thank you!"} Your request has been sent to our team at{" "}
-              <span className="font-medium text-foreground">info@qimaengineering.com</span>. We'll be in touch within one business day.
+              <span className="font-medium text-foreground">info@qimaengineering.com</span> or <span className="font-medium text-foreground">contact@qimaengineering.com</span>. We'll be in touch within one business day.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="sm:justify-center">
